@@ -18,9 +18,9 @@ Whisper is the upstream this skill depends on. Many pieces of information in `SK
    - Model ladder: names, parameter counts, VRAM estimates, English-only `.en` variants, presence of `turbo` and any newer additions
    - Whisper's *own* default model when `--model` is omitted (currently `turbo`)
    - Install command (`pip install -U openai-whisper`) and `ffmpeg` prerequisite
-   - CLI flags used in this skill: `--model`, `--output_format`, `--output_dir`, `--language`, `--task`
+   - CLI flags used in this skill: `--model`, `--output_format`, `--output_dir`, `--language`, `--task`, `--word_timestamps`, `--initial_prompt`, `--carry_initial_prompt`
    - Accepted values for `--output_format` (`txt`, `vtt`, `srt`, `tsv`, `json`, `all`)
-   - JSON output schema: `text`, `segments[]` (`id`, `start`, `end`, `text`, `avg_logprob`, `no_speech_prob`, `seek`, `tokens`, `temperature`, `compression_ratio`), top-level `language`
+   - JSON output schema: `text`, `segments[]` (`id`, `start`, `end`, `text`, `avg_logprob`, `no_speech_prob`, `seek`, `tokens`, `temperature`, `compression_ratio`), top-level `language`; with word timestamps, `segments[].words[]` (`word`, `start`, `end`, `probability`)
 4. Compare each piece against the current upstream. Note drifts with `file:line` references.
 5. Surface findings to the user before editing. Don't apply changes unprompted.
 6. When fixing drifts, fix the drifted *content* in this project. Don't retarget cross-repo links to deeper paths — see [Linking to Whisper](#linking-to-whisper) below.

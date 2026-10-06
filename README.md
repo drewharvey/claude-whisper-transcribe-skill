@@ -238,7 +238,7 @@ mv claude-whisper-skill ~/.claude/skills/whisper-transcribe
 
 This skill drives the Whisper CLI; it inherits Whisper's strengths and weaknesses. Notably:
 
-- **Sentence-level timestamps only.** Whisper's segments are sentence-ish granularity. For word-level timestamps, you need a different tool (WhisperX or forced-alignment); this skill won't reach for those.
+- **Word timings are approximate.** With `--word_timestamps True` Whisper reports each word's start and end to roughly a tenth of a second: enough to sync visuals or cut on words, not sample-accurate like forced alignment (WhisperX), which this skill doesn't reach for.
 - **Not real-time.** Whisper transcribes recorded files, not live streams. The skill explicitly does not activate on live-transcription requests.
 - **CPU is slow at the bigger models.** `medium` / `large` / `turbo` on CPU is minutes-to-hours per hour of audio. The skill warns before slow combinations but it can't make CPU faster.
 - **Hallucination on silence.** Whisper sometimes invents text during long silences. If a transcript has implausible content in known-quiet stretches, that's why; re-running with a different model or VAD-preprocessing the audio can help.
