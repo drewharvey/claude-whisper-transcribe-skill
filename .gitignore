@@ -1,0 +1,19 @@
+# macOS
+.DS_Store
+
+# Transcription runs: audio inputs and Whisper outputs never belong in the skill repo
+transcripts/
+*.mp3
+*.wav
+*.m4a
+*.flac
+*.ogg
+*.aac
+*.mp4
+*.mov
+*.srt
+*.vtt
+*.tsv
+
+# Local planning notes (kept on disk, not part of the skill)
+VOICE_OVER_PLAN.md
